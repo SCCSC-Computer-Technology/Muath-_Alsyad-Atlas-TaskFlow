@@ -1,0 +1,998 @@
+﻿
+/* Atlas TaskFlow
+   Sprint 7 - Appearance & Accessibility
+   Light Theme and Dark Theme
+*/
+
+/* =========================================
+   1. LIGHT THEME
+   ========================================= */
+
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --primary-light: #dbeafe;
+    --button-bg: #1d4ed8;
+    --button-hover: #1e40af;
+    --button-text: #ffffff;
+    --page-bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-secondary: #f8fafc;
+    --surface-hover: #eef2f7;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --text-secondary: #334155;
+    --border: #cbd5e1;
+    --input-border: #94a3b8;
+    --focus-color: #2563eb;
+    --success-text: #166534;
+    --success-bg: #dcfce7;
+    --danger-text: #991b1b;
+    --danger-bg: #fee2e2;
+    --warning-text: #92400e;
+    --warning-bg: #fef3c7;
+    --info-text: #1d4ed8;
+    --info-bg: #dbeafe;
+    --purple-text: #6d28d9;
+    --purple-bg: #f3e8ff;
+    --neutral-text: #334155;
+    --neutral-bg: #e2e8f0;
+    --shadow: 0 2px 8px rgba(15, 23, 42, .06);
+}
+
+
+    /* =========================================
+   2. DARK THEME
+   ========================================= */
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --primary: #93c5fd;
+        --primary-dark: #bfdbfe;
+        --primary-light: #1e3a5f;
+        --button-bg: #1d4ed8;
+        --button-hover: #1e40af;
+        --button-text: #ffffff;
+        --page-bg: #0f172a;
+        --surface: #1e293b;
+        --surface-secondary: #172033;
+        --surface-hover: #29374b;
+        --text-dark: #f1f5f9;
+        --text-muted: #cbd5e1;
+        --text-secondary: #e2e8f0;
+        --border: #475569;
+        --input-border: #64748b;
+        --focus-color: #93c5fd;
+        --success-text: #86efac;
+        --success-bg: #14532d;
+        --danger-text: #fca5a5;
+        --danger-bg: #450a0a;
+        --warning-text: #fde68a;
+        --warning-bg: #451a03;
+        --info-text: #93c5fd;
+        --info-bg: #172554;
+        --purple-text: #d8b4fe;
+        --purple-bg: #3b0764;
+        --neutral-text: #e2e8f0;
+        --neutral-bg: #334155;
+        --shadow: 0 2px 10px rgba(0, 0, 0, .20);
+    }
+
+
+/* =========================================
+   3. GLOBAL APPEARANCE
+   ========================================= */
+
+html,
+body {
+    background-color: var(--page-bg);
+    color: var(--text-dark);
+}
+
+.app-shell,
+.app-main,
+.app-content,
+.dashboard-page,
+.mytasks-page,
+.projects-page,
+.wf-page {
+    color: var(--text-dark);
+}
+
+.app-shell,
+.app-main,
+.app-content {
+    background-color: var(--page-bg);
+}
+
+    .app-shell h1,
+    .app-shell h2,
+    .app-shell h3,
+    .app-shell h4,
+    .app-shell h5,
+    .app-shell h6 {
+        color: var(--text-dark);
+    }
+
+    .app-shell button,
+    .app-shell input,
+    .app-shell select,
+    .app-shell textarea {
+        font-family: inherit;
+    }
+
+    .app-shell ::placeholder {
+        color: var(--text-muted);
+        opacity: 1;
+    }
+
+    .app-shell :focus-visible {
+        outline: 3px solid var(--focus-color);
+        outline-offset: 3px;
+    }
+
+
+/* =========================================
+   4. SIDEBAR
+   ========================================= */
+
+.app-sidebar {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.brand-name,
+.brand-name strong {
+    color: var(--text-dark);
+}
+
+.brand-description,
+.sidebar-version {
+    color: var(--text-muted);
+}
+
+.nav-item {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+a.nav-item:hover {
+    background: var(--surface-hover);
+    color: var(--primary);
+}
+
+.nav-item.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.sidebar-secondary {
+    border-color: var(--border);
+}
+
+
+/* =========================================
+   5. TOPBAR
+   ========================================= */
+
+.app-topbar {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.topbar-search {
+    background: var(--surface-secondary);
+    border-color: var(--input-border);
+    color: var(--text-secondary);
+}
+
+    .topbar-search input {
+        background: transparent;
+        color: var(--text-dark);
+        font-size: 13px;
+    }
+
+        .topbar-search input::placeholder {
+            color: var(--text-muted);
+        }
+
+    .topbar-search:focus-within {
+        border-color: var(--focus-color);
+        box-shadow: none;
+    }
+
+.notification-icon {
+    color: var(--text-secondary);
+}
+
+.notification-dot {
+    border-color: var(--surface);
+}
+
+.profile-avatar {
+    background: var(--button-bg);
+    color: var(--button-text);
+}
+
+.profile-info strong {
+    color: var(--text-dark);
+}
+
+.profile-info span {
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   6. PANELS AND CARDS
+   ========================================= */
+
+.stat-card,
+.dashboard-panel,
+.new-task-popover,
+.mytasks-panel,
+.mytasks-filters,
+.mytasks-summary-card,
+.mytasks-edit-card,
+.projects-stat-card,
+.projects-card,
+.projects-filters,
+.projects-form-card,
+.projects-empty,
+.wf-panel,
+.wf-stat-card,
+.wf-help-search,
+.wf-help-category,
+.wf-calendar-day,
+.create-task-modal {
+    background: var(--surface);
+    color: var(--text-dark);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+}
+
+.panel-heading,
+.mytasks-panel-header,
+.wf-panel-heading,
+.wf-list-item,
+.wf-setting-row,
+.settings-live-account-row,
+.settings-live-actions,
+.mytasks-completion {
+    border-color: var(--border);
+}
+
+.wf-divider {
+    background: var(--border);
+}
+
+.stat-card:hover {
+    border-color: var(--focus-color);
+}
+
+
+/* =========================================
+   7. TEXT READABILITY
+   ========================================= */
+
+.heading-text p,
+.stat-information p,
+.new-task-popover p,
+.dashboard-demo-note,
+.mytasks-header p,
+.mytasks-panel-header span,
+.mytasks-summary-card span,
+.mytasks-completion p,
+.mytasks-deadline-date,
+.projects-heading p,
+.projects-stat-card span,
+.projects-section-heading span,
+.projects-description,
+.projects-details span,
+.projects-progress-caption,
+.wf-heading p,
+.wf-demo-label,
+.wf-muted,
+.wf-muted-note,
+.wf-list-item,
+.wf-member small,
+.wf-progress-list label small,
+.wf-mini-activity p,
+.wf-weekdays span,
+.wf-alternate-calendar p,
+.wf-event-item small,
+.wf-stat-card span,
+.wf-stat-card small,
+.wf-notice-body p,
+.wf-notice > small,
+.wf-profile p,
+.wf-setting-row p,
+.wf-help-category small,
+.wf-help-articles small,
+.wf-video small,
+.wf-faq p,
+.settings-live-note,
+.settings-live-account-row p,
+.settings-live-overview p,
+.settings-live-overview small,
+.team-task-id,
+.team-result-count,
+.team-form-note,
+.activity-item time,
+.weekday,
+.progress-label span,
+.task-modal-header p,
+.task-visibility p {
+    color: var(--text-muted);
+}
+
+.app-shell .mytasks-title-cell {
+    color: var(--text-dark) !important;
+}
+
+.app-shell .mytasks-empty {
+    color: var(--text-muted) !important;
+}
+
+.wf-empty {
+    color: var(--text-muted);
+}
+
+.activity-item strong,
+.progress-label strong,
+.mytasks-summary-card strong,
+.mytasks-deadline-title,
+.projects-stat-card strong,
+.projects-card h3,
+.wf-list-item strong,
+.wf-member strong,
+.wf-event-item strong,
+.wf-notice-body strong,
+.wf-help-articles a,
+.wf-faq summary,
+.settings-live-account-row strong,
+.settings-live-overview strong,
+.team-task-title,
+.task-visibility strong {
+    color: var(--text-dark);
+}
+
+.activity-item p,
+.team-assignee,
+.calendar-month > span,
+.calendar-day,
+.wf-help-category {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   8. PRIMARY BUTTONS
+   ========================================= */
+
+.new-task-button,
+.task-create-btn,
+.mytasks-primary-btn,
+.mytasks-filter-btn,
+.projects-primary-btn,
+.wf-btn-primary,
+.wf-view-switch button.active {
+    background: var(--button-bg);
+    color: var(--button-text);
+    border-color: var(--button-bg);
+}
+
+    .new-task-button:hover,
+    .task-create-btn:hover,
+    .mytasks-primary-btn:hover,
+    .mytasks-filter-btn:hover,
+    .projects-primary-btn:hover,
+    .wf-btn-primary:hover {
+        background: var(--button-hover);
+        color: var(--button-text);
+        filter: none;
+    }
+
+
+/* =========================================
+   9. SECONDARY BUTTONS AND FILTERS
+   ========================================= */
+
+.task-cancel-btn,
+.mytasks-export-btn,
+.mytasks-clear-btn,
+.projects-secondary-btn,
+.wf-btn-outline,
+.wf-calendar-month-controls button,
+.wf-quick-links a,
+.wf-quick-links button {
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+    border-color: var(--input-border);
+}
+
+    .task-cancel-btn:hover,
+    .mytasks-export-btn:hover,
+    .mytasks-clear-btn:hover,
+    .projects-secondary-btn:hover,
+    .wf-btn-outline:hover,
+    .wf-quick-links a:hover,
+    .wf-quick-links button:hover:not(:disabled) {
+        background: var(--surface-hover);
+        color: var(--text-dark);
+    }
+
+.mytasks-tab,
+.wf-chip {
+    background: var(--neutral-bg);
+    color: var(--neutral-text);
+}
+
+    .mytasks-tab.active,
+    .wf-chip.active,
+    .wf-chip:hover {
+        background: var(--primary-light);
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+.wf-view-switch {
+    border-color: var(--border);
+}
+
+    .wf-view-switch button {
+        color: var(--text-secondary);
+    }
+
+
+/* =========================================
+   10. FORMS AND INPUTS
+   ========================================= */
+
+.app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+.app-shell select,
+.app-shell textarea {
+    background-color: var(--surface-secondary);
+    color: var(--text-dark);
+    border-color: var(--input-border);
+}
+
+.app-shell .topbar-search input {
+    background: transparent;
+}
+
+.app-shell label,
+.task-form-field label,
+.projects-field label,
+.wf-settings-list label {
+    color: var(--text-secondary);
+}
+
+.app-shell input:focus,
+.app-shell select:focus,
+.app-shell textarea:focus {
+    border-color: var(--focus-color);
+}
+
+.app-shell select option {
+    background: var(--surface);
+    color: var(--text-dark);
+}
+
+.app-shell input[type="checkbox"],
+.app-shell input[type="radio"] {
+    accent-color: var(--button-bg);
+}
+
+.wf-settings-panel .wf-field input[readonly] {
+    background: var(--neutral-bg);
+    color: var(--text-muted);
+}
+
+.app-shell button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   11. TABLES
+   ========================================= */
+
+.tasks-table thead,
+.mytasks-table thead,
+.wf-table thead,
+.tasks-table th,
+.mytasks-table th,
+.wf-table th {
+    background: var(--neutral-bg);
+    color: var(--text-dark);
+}
+
+.tasks-table td,
+.mytasks-table td,
+.wf-table td {
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+    .tasks-table .task-name,
+    .wf-table td:first-child {
+        color: var(--text-dark);
+    }
+
+.tasks-table tbody tr:hover,
+.mytasks-table tbody tr:hover,
+.wf-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+.task-checkbox {
+    border-color: var(--input-border);
+}
+
+
+/* =========================================
+   12. RED - HIGH PRIORITY AND DANGER
+   ========================================= */
+
+.priority.high,
+.priority-high,
+.team-priority-high,
+.wf-high,
+.stat-red,
+.mytasks-delete-btn,
+.projects-delete-btn,
+.mytasks-error-message,
+.projects-message.error,
+.settings-error,
+.team-error,
+.wf-calendar-event.deadline {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-text);
+}
+
+.projects-validation,
+.field-validation-error,
+.validation-summary-errors {
+    color: var(--danger-text);
+}
+
+.wf-btn-danger {
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: #b91c1c;
+}
+
+
+/* =========================================
+   13. ORANGE - MEDIUM PRIORITY
+   ========================================= */
+
+.priority.medium,
+.priority-medium,
+.team-priority-medium,
+.wf-medium,
+.stat-orange,
+.projects-status.hold,
+.activity-orange,
+.wf-notice-icon.orange,
+.wf-category-icon.orange,
+.wf-thumb-orange,
+.tip-orange {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    border-color: var(--warning-text);
+}
+
+
+/* =========================================
+   14. GREEN - SUCCESS AND COMPLETED
+   ========================================= */
+
+.priority.low,
+.priority-low,
+.team-priority-low,
+.status.completed,
+.status-completed,
+.team-status-completed,
+.wf-green,
+.stat-green,
+.activity-green,
+.projects-status.active,
+.settings-success,
+.settings-live-status,
+.projects-message.success,
+.mytasks-success-message,
+.team-success,
+.wf-calendar-event.team,
+.wf-notice-icon.green,
+.wf-category-icon.green,
+.wf-thumb-green,
+.tip-green {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-text);
+}
+
+
+/* =========================================
+   15. BLUE - INFORMATION AND IN PROGRESS
+   ========================================= */
+
+.status.in-progress,
+.status-progress,
+.team-status-open,
+.wf-blue,
+.stat-blue,
+.activity-blue,
+.projects-status.completed,
+.mytasks-edit-link,
+.projects-edit-btn,
+.wf-calendar-event,
+.wf-notice-icon.blue,
+.wf-category-icon.blue,
+.wf-thumb-blue,
+.wf-article-icon,
+.wf-avatar,
+.projects-folder-icon,
+.tip-blue {
+    background: var(--info-bg);
+    color: var(--info-text);
+    border-color: var(--info-text);
+}
+
+
+    /* =========================================
+   16. PURPLE - URGENT AND EVENTS
+   ========================================= */
+
+    .priority-urgent,
+    .wf-purple,
+    .activity-purple,
+    .wf-calendar-event.event,
+    .wf-notice-icon.purple,
+    .wf-category-icon.purple,
+    .wf-thumb-purple {
+        background: var(--purple-bg);
+        color: var(--purple-text);
+        border-color: var(--purple-text);
+    }
+
+
+/* =========================================
+   17. GRAY - TODO AND PLANNING
+   ========================================= */
+
+.status.todo,
+.status-todo,
+.wf-gray,
+.activity-slate,
+.projects-status.planning {
+    background: var(--neutral-bg);
+    color: var(--neutral-text);
+}
+
+
+/* =========================================
+   18. LINKS
+   ========================================= */
+
+.panel-link,
+.new-task-popover span,
+.mytasks-completion-heading span,
+.wf-panel-heading a,
+.wf-table a,
+.wf-notice > a,
+.team-task-title:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   19. CALENDAR
+   ========================================= */
+
+.calendar-day.muted {
+    color: var(--text-muted);
+    opacity: .7;
+}
+
+.calendar-day.selected,
+.wf-calendar-day.today .wf-calendar-number {
+    background: var(--button-bg);
+    color: var(--button-text);
+}
+
+.wf-calendar-day:hover,
+.wf-calendar-day.selected {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.wf-calendar-day.outside {
+    background: var(--surface-secondary);
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   20. PROGRESS BARS
+   ========================================= */
+
+.progress-track,
+.mytasks-progress-track,
+.projects-progress-track,
+.wf-progress {
+    background: var(--neutral-bg);
+}
+
+    .progress-fill,
+    .mytasks-progress-fill,
+    .projects-progress-fill,
+    .wf-progress span {
+        background: var(--button-bg);
+    }
+
+.wf-donut::before {
+    background: var(--surface);
+}
+
+
+/* =========================================
+   21. NOTIFICATIONS AND HELP
+   ========================================= */
+
+.wf-notice.unread {
+    background: var(--primary-light);
+}
+
+.activity-item:hover,
+.wf-help-articles a:hover {
+    background: var(--surface-hover);
+}
+
+.wf-quick-links button:disabled {
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   22. SETTINGS TABS
+   ========================================= */
+
+.wf-settings-tabs {
+    border-color: var(--border);
+}
+
+    .wf-settings-tabs button {
+        color: var(--text-muted);
+    }
+
+        .wf-settings-tabs button.active {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+
+/* =========================================
+   23. CREATE TASK MODAL
+   ========================================= */
+
+.create-task-modal {
+    background: var(--surface);
+    color: var(--text-dark);
+}
+
+    .create-task-modal::backdrop {
+        background: rgba(0, 0, 0, .65);
+    }
+
+.task-modal-header h2 {
+    color: var(--text-dark);
+}
+
+
+/* =========================================
+   24. APPEARANCE SETTINGS
+   ========================================= */
+
+.appearance-description {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+.appearance-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.appearance-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .2s ease, background-color .2s ease;
+}
+
+    .appearance-option:hover {
+        background: var(--surface-hover);
+        border-color: var(--primary);
+    }
+
+    .appearance-option[aria-pressed="true"] {
+        border-color: var(--primary);
+        background: var(--primary-light);
+    }
+
+.appearance-option-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.appearance-option-description {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.appearance-selected {
+    display: none;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.appearance-option[aria-pressed="true"]
+.appearance-selected {
+    display: inline-block;
+}
+
+.appearance-status {
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   25. THEME PREVIEW CARDS
+   ========================================= */
+
+.theme-preview {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    height: 130px;
+    overflow: hidden;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.theme-preview-light {
+    background: #f1f5f9;
+}
+
+.theme-preview-dark {
+    background: #0f172a;
+}
+
+.preview-sidebar {
+    padding: 12px 7px;
+}
+
+.theme-preview-light .preview-sidebar {
+    background: #ffffff;
+}
+
+.theme-preview-dark .preview-sidebar {
+    background: #1e293b;
+}
+
+.preview-nav {
+    height: 8px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+}
+
+.theme-preview-light .preview-nav {
+    background: #cbd5e1;
+}
+
+.theme-preview-dark .preview-nav {
+    background: #64748b;
+}
+
+.theme-preview .preview-nav.active {
+    background: #2563eb;
+}
+
+.preview-main {
+    padding: 12px;
+}
+
+.preview-heading {
+    width: 65%;
+    height: 9px;
+    margin-bottom: 13px;
+    border-radius: 3px;
+}
+
+.theme-preview-light .preview-heading {
+    background: #334155;
+}
+
+.theme-preview-dark .preview-heading {
+    background: #e2e8f0;
+}
+
+.preview-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+
+    .preview-cards span {
+        height: 27px;
+        border-radius: 4px;
+    }
+
+.theme-preview-light .preview-cards span,
+.theme-preview-light .preview-table {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+.theme-preview-dark .preview-cards span,
+.theme-preview-dark .preview-table {
+    background: #1e293b;
+    border: 1px solid #475569;
+}
+
+.preview-table {
+    height: 38px;
+    margin-top: 9px;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   26. RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .appearance-options {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-preview {
+        height: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .appearance-option {
+        transition: none;
+    }
+}

@@ -1,5 +1,6 @@
 ﻿
 @* App #1 - Atlas TaskFlow - Application Layout *@
+@* Sprint 7 - Light and Dark Appearance *@
 
 @{
     string pageTitle =
@@ -9,15 +10,29 @@
 }
 
 <!DOCTYPE html>
-<html lang="en">
+
+<html lang="en" data-theme="light">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta name="color-scheme"
+          content="light dark">
+
     <title>@pageTitle | Atlas TaskFlow</title>
+
+
+    <!-- LOAD SAVED THEME BEFORE RENDERING -->
+
+    <script src="~/js/theme.js"
+            asp-append-version="true"></script>
+
+
+    <!-- GOOGLE FONTS -->
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -29,10 +44,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
+
+    <!-- SHARED APPLICATION STYLES -->
+
     <link rel="stylesheet"
           href="@Url.Content("~/css/app.css")">
 
-    @await RenderSectionAsync("Styles", required: false)
+
+    <!-- PAGE-SPECIFIC STYLES -->
+
+    @await RenderSectionAsync(
+        "Styles",
+        required: false
+    )
+
+
+    <!-- LIGHT / DARK THEME OVERRIDES -->
+
+    <link rel="stylesheet"
+          href="~/css/theme.css"
+          asp-append-version="true">
 
 </head>
 
@@ -59,7 +90,16 @@
 
     </div>
 
-    @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- PAGE-SPECIFIC SCRIPTS -->
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false
+    )
+
+
+    <!-- CREATE TASK MODAL - ADMIN ONLY -->
 
     @if (isAdmin)
     {
@@ -67,4 +107,5 @@
     }
 
 </body>
+
 </html>

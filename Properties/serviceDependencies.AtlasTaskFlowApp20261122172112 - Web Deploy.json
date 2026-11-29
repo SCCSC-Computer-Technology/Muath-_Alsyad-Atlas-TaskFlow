@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "mssql1": {
+      "serviceConnectorResourceId": "/subscriptions/[parameters('subscriptionId')]/resourcegroups/[parameters('serviceConnectorResourceGroupName')]/providers/Microsoft.Web/sites/AtlasTaskFlowApp20261122172112/providers/Microsoft.ServiceLinker/linkers/ConnectionStringsDefaultConnection_4B53319503",
+      "secretStore": "AzureAppSettings",
+      "resourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('resourceGroupName')]/providers/Microsoft.Sql/servers/sqlserverforatlasapp/databases/AtlasTaskFlowDb",
+      "type": "mssql.azure",
+      "connectionId": "ConnectionStrings:DefaultConnection",
+      "dynamicId": null
+    },
+    "mssql2": {
+      "serviceConnectorResourceId": "/subscriptions/[parameters('subscriptionId')]/resourcegroups/[parameters('serviceConnectorResourceGroupName')]/providers/Microsoft.Web/sites/AtlasTaskFlowApp20261122172112/providers/Microsoft.ServiceLinker/linkers/ConnectionStringsTaskFlowConnection1_B3EAB7EB62",
+      "secretStore": "AzureAppSettings",
+      "resourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('resourceGroupName')]/providers/Microsoft.Sql/servers/sqlserverforatlasapp/databases/AtlasTaskFlowDb",
+      "type": "mssql.azure",
+      "connectionId": "ConnectionStrings:TaskFlowConnection1",
+      "dynamicId": null
+    }
+  }
+}

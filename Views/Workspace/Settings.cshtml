@@ -1,5 +1,4 @@
-﻿
-@model Atlas_TaskFlow_App.ViewModels.SettingsPageViewModel
+﻿@model Atlas_TaskFlow_App.ViewModels.SettingsPageViewModel
 
 @{
     Layout = "_AppLayout";
@@ -471,33 +470,190 @@
 
             </section>
 
+            
             <!-- ===================================
-                 APPEARANCE - FUTURE FEATURE
-                 =================================== -->
+     APPEARANCE - LIGHT AND DARK MODE
+     =================================== -->
+
             <section class="wf-panel wf-settings-panel"
-                     data-settings-panel="appearance" hidden>
+                     data-settings-panel="appearance"
+                     hidden>
+
+                <!-- SECTION HEADING -->
 
                 <div class="wf-panel-heading">
+
                     <h2>Appearance</h2>
+
+                    <span id="currentThemeName"
+                          class="settings-live-status">
+                        Light Mode
+                    </span>
+
                 </div>
+
+
+                <!-- APPEARANCE BODY -->
 
                 <div class="wf-form-body">
 
-                    <div class="wf-field">
-                        <label>Current Theme</label>
+                    <h3>Choose your theme</h3>
 
-                        <input value="Light Theme"
-                               readonly />
+                    <p class="appearance-description">
+
+                        Personalize your Atlas TaskFlow experience.
+                        Choose the appearance that works best for you.
+
+                    </p>
+
+
+                    <!-- THEME OPTIONS -->
+
+                    <div class="appearance-options">
+
+
+                        <!-- LIGHT MODE -->
+
+                        <button type="button"
+                                class="appearance-option"
+                                data-theme-option="light"
+                                aria-pressed="false">
+
+                            <!-- LIGHT PREVIEW -->
+
+                            <div class="theme-preview
+                                theme-preview-light"
+                                 aria-hidden="true">
+
+                                <div class="preview-sidebar">
+
+                                    <div class="preview-nav active"></div>
+                                    <div class="preview-nav"></div>
+                                    <div class="preview-nav"></div>
+                                    <div class="preview-nav"></div>
+
+                                </div>
+
+                                <div class="preview-main">
+
+                                    <div class="preview-heading"></div>
+
+                                    <div class="preview-cards">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="preview-table"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- LIGHT INFORMATION -->
+
+                            <span class="appearance-option-title">
+
+                                Light Mode
+
+                                <span class="appearance-selected"
+                                      aria-hidden="true">
+                                    Selected
+                                </span>
+
+                            </span>
+
+                            <span class="appearance-option-description">
+
+                                A bright and clean interface
+                                for everyday productivity.
+
+                            </span>
+
+                        </button>
+
+
+                        <!-- DARK MODE -->
+
+                        <button type="button"
+                                class="appearance-option"
+                                data-theme-option="dark"
+                                aria-pressed="false">
+
+                            <!-- DARK PREVIEW -->
+
+                            <div class="theme-preview
+                                theme-preview-dark"
+                                 aria-hidden="true">
+
+                                <div class="preview-sidebar">
+
+                                    <div class="preview-nav active"></div>
+                                    <div class="preview-nav"></div>
+                                    <div class="preview-nav"></div>
+                                    <div class="preview-nav"></div>
+
+                                </div>
+
+                                <div class="preview-main">
+
+                                    <div class="preview-heading"></div>
+
+                                    <div class="preview-cards">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="preview-table"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DARK INFORMATION -->
+
+                            <span class="appearance-option-title">
+
+                                Dark Mode
+
+                                <span class="appearance-selected"
+                                      aria-hidden="true">
+                                    Selected
+                                </span>
+
+                            </span>
+
+                            <span class="appearance-option-description">
+
+                                A darker interface designed
+                                for comfortable low-light use.
+
+                            </span>
+
+                        </button>
+
                     </div>
 
-                    <p class="settings-live-note">
-                        Dark theme and personal appearance preferences
-                        will be implemented in a future phase.
+
+                    <!-- SAVE STATUS -->
+
+                    <p id="appearanceStatus"
+                       class="appearance-status"
+                       role="status"
+                       aria-live="polite">
+
+                        Your appearance preference is saved
+                        automatically in this browser.
+
                     </p>
 
                 </div>
 
             </section>
+
 
             <!-- ===================================
                  PRIVACY & SECURITY

@@ -1,104 +1,170 @@
-﻿
+﻿@* App #1 - Atlas TaskFlow *@
+@* Sprint 7 - Improved Team Tasks *@
+
 @model Atlas_TaskFlow_App.ViewModels.TeamTasksPageViewModel
 
 @{
     Layout = "_AppLayout";
+
     ViewData["Title"] = "Team Tasks";
 
-    string? message = TempData["TeamMessage"] as string;
-    string? error = TempData["TeamError"] as string;
+    string? message =
+        TempData["TeamMessage"] as string;
 
-    int totalTasks = Model.AllTasks.Count;
+    string? error =
+        TempData["TeamError"] as string;
 
-    int assignedTasks = Model.AllTasks.Count(
-        t => t.MemberId.HasValue
-    );
+    int totalTasks =
+        Model.AllTasks.Count;
 
-    int completedTasks = Model.AllTasks.Count(
-        t => t.Status == "Completed"
-    );
+    int assignedTasks =
+        Model.AllTasks.Count(
+            t => t.MemberId.HasValue);
 
-    int unassignedTasks = totalTasks - assignedTasks;
+    int completedTasks =
+        Model.AllTasks.Count(
+            t => t.Status == "Completed");
+
+    int unassignedTasks =
+        totalTasks - assignedTasks;
 }
+
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/workspace.css" />
-    <link rel="stylesheet" href="~/css/team-tasks-live.css" />
+
+    <link rel="stylesheet"
+          href="~/css/workspace.css" />
+
+    <link rel="stylesheet"
+          href="~/css/team-tasks-live.css"
+          asp-append-version="true" />
 }
+
 
 <div class="wf-page">
 
-    <!-- HEADER -->
+    <!-- ==================================
+         PAGE HEADER
+         ================================== -->
+
     <div class="wf-heading">
 
         <div>
+
             <h1>Team Tasks</h1>
+
             <p>
                 Assign tasks, manage team members,
                 and track real project progress.
             </p>
+
         </div>
+
 
         <div class="wf-actions">
 
-            <a class="wf-btn wf-btn-primary"
-               href="@Url.Action("Index", "Tasks")">
+            <button type="button"
+                    class="wf-btn wf-btn-primary"
+                    onclick="document.getElementById('createTaskDialog').showModal()">
+
                 + New Task
-            </a>
+
+            </button>
+
 
             <a class="wf-btn wf-btn-outline"
                href="#addTeamMember">
+
                 + Add Member
+
             </a>
 
         </div>
+
     </div>
 
-    <!-- MESSAGES -->
+
+    <!-- ==================================
+         SUCCESS AND ERROR MESSAGES
+         ================================== -->
     @if (message != null)
     {
-        <div class="team-alert team-success" role="status">
+        <div class="team-alert team-success"
+             role="status">
+
             @message
+
         </div>
     }
+
 
     @if (error != null)
     {
-        <div class="team-alert team-error" role="alert">
+        <div class="team-alert team-error"
+             role="alert">
+
             @error
+
         </div>
     }
 
-    <!-- LIVE STATISTICS -->
+
+    <!-- ==================================
+         STATISTICS
+         ================================== -->
+
     <div class="wf-stats-four">
 
         <div class="wf-stat-card">
+
             <span>Total Tasks</span>
+
             <strong>@totalTasks</strong>
+
             <small>From SQL Server</small>
+
         </div>
 
+
         <div class="wf-stat-card">
+
             <span>Assigned Tasks</span>
+
             <strong>@assignedTasks</strong>
+
             <small>Linked to a team member</small>
+
         </div>
 
+
         <div class="wf-stat-card">
+
             <span>Unassigned Tasks</span>
+
             <strong>@unassignedTasks</strong>
+
             <small>Need an owner</small>
+
         </div>
 
+
         <div class="wf-stat-card">
+
             <span>Completed Tasks</span>
+
             <strong>@completedTasks</strong>
+
             <small>Marked completed</small>
+
         </div>
 
     </div>
 
-    <!-- FILTERS -->
+
+    <!-- ==================================
+         FILTERS
+         ================================== -->
+
     <section class="wf-panel wf-filter-panel">
 
         <form method="get"
@@ -106,81 +172,122 @@
 
             <div class="wf-filter-row">
 
+
                 <input type="search"
                        class="wf-input wf-search"
                        name="search"
                        value="@Model.Search"
                        placeholder="Search tasks..." />
 
-                <select name="projectId" class="wf-select">
 
-                    <option value="">All Projects</option>
+                <!-- PROJECT FILTER -->
+
+                <select name="projectId"
+                        class="wf-select">
+
+                    <option value="">
+                        All Projects
+                    </option>
 
                     @foreach (var project in Model.Projects)
                     {
                         <option value="@project.ProjectId"
                                 selected="@(Model.ProjectId == project.ProjectId)">
+
                             @project.Name
+
                         </option>
                     }
 
                 </select>
 
-                <select name="memberId" class="wf-select">
 
-                    <option value="">All Members</option>
+                <!-- MEMBER FILTER -->
+
+                <select name="memberId"
+                        class="wf-select">
+
+                    <option value="">
+                        All Members
+                    </option>
 
                     <option value="0"
                             selected="@(Model.MemberId == 0)">
+
                         Unassigned
+
                     </option>
 
                     @foreach (var member in Model.Members)
                     {
                         <option value="@member.MemberId"
                                 selected="@(Model.MemberId == member.MemberId)">
+
                             @member.FullName
+
                         </option>
                     }
 
                 </select>
 
-                <select name="priority" class="wf-select">
 
-                    <option value="">All Priorities</option>
+                <!-- PRIORITY FILTER -->
+
+                <select name="priority"
+                        class="wf-select">
+
+                    <option value="">
+                        All Priorities
+                    </option>
 
                     @foreach (var priority in Model.Priorities)
                     {
                         <option value="@priority"
                                 selected="@(Model.Priority == priority)">
+
                             @priority
+
                         </option>
                     }
 
                 </select>
 
-                <select name="status" class="wf-select">
 
-                    <option value="">All Statuses</option>
+                <!-- STATUS FILTER -->
+
+                <select name="status"
+                        class="wf-select">
+
+                    <option value="">
+                        All Statuses
+                    </option>
 
                     @foreach (var status in Model.Statuses)
                     {
                         <option value="@status"
                                 selected="@(Model.Status == status)">
+
                             @status
+
                         </option>
                     }
 
                 </select>
 
+
                 <button class="wf-btn wf-btn-primary"
                         type="submit">
+
                     Apply
+
                 </button>
+
 
                 <a class="wf-btn wf-btn-outline"
                    href="@Url.Action("TeamTasks", "Workspace")">
+
                     Clear
+
                 </a>
 
             </div>
@@ -189,12 +296,18 @@
 
     </section>
 
+
+    <!-- ==================================
+         MAIN LAYOUT
+         ================================== -->
+
     <div class="wf-layout">
 
-        <!-- MAIN CONTENT -->
         <main class="wf-main">
 
+
             <!-- TASK TABLE -->
+
             <section class="wf-panel">
 
                 <div class="wf-panel-heading">
@@ -202,17 +315,23 @@
                     <h2>Team Task List</h2>
 
                     <span class="team-result-count">
-                        @Model.Tasks.Count of @totalTasks tasks
+
+                        @Model.Tasks.Count of
+                        @totalTasks tasks
+
                     </span>
 
                 </div>
+
 
                 <div class="wf-table-scroll">
 
                     <table class="wf-table team-live-table">
 
                         <thead>
+
                             <tr>
+
                                 <th>Task</th>
                                 <th>Project</th>
                                 <th>Due Date</th>
@@ -220,8 +339,11 @@
                                 <th>Status</th>
                                 <th>Assigned To</th>
                                 <th>Action</th>
+
                             </tr>
+
                         </thead>
+
 
                         <tbody>
 
@@ -230,29 +352,48 @@
                                 <tr>
 
                                     <!-- TASK -->
+
                                     <td>
+
                                         <a class="team-task-title"
                                            href="@Url.Action("Edit", "Tasks",
-                                               new { id = task.TaskId })">
+                                                                                          new { id = task.TaskId })">
+
                                             @task.Title
+
                                         </a>
 
+
                                         <small class="team-task-id">
+
                                             Task #@task.TaskId
+
                                         </small>
+
                                     </td>
+
 
                                     <!-- PROJECT -->
-                                    <td>@task.ProjectName</td>
 
-                                    <!-- DUE DATE -->
                                     <td>
-                                        @(task.DueDate?.ToString("MMM dd, yyyy")
-                                            ?? "Not set")
+                                        @task.ProjectName
                                     </td>
 
-                                    <!-- PRIORITY -->
+
+                                    <!-- DUE DATE -->
+
                                     <td>
+
+                                        @(task.DueDate?.ToString("MMM dd, yyyy")
+                                            ?? "Not set")
+
+                                    </td>
+
+
+                                    <!-- PRIORITY -->
+
+                                    <td>
+
                                         <span class="team-pill
                                             @(task.Priority == "High" ||
                                               task.Priority == "Urgent"
@@ -260,28 +401,45 @@
                                                 : task.Priority == "Medium"
                                                     ? "team-priority-medium"
                                                     : "team-priority-low")">
+
                                             @task.Priority
+
                                         </span>
+
                                     </td>
 
+
                                     <!-- STATUS -->
+
                                     <td>
+
                                         <span class="team-pill
                                             @(task.Status == "Completed"
                                                 ? "team-status-completed"
                                                 : "team-status-open")">
+
                                             @task.Status
+
                                         </span>
+
                                     </td>
+
 
                                     <!-- ASSIGNED MEMBER -->
+
                                     <td>
+
                                         <span class="team-assignee">
+
                                             @task.AssigneeName
+
                                         </span>
+
                                     </td>
 
-                                    <!-- ASSIGNMENT FORM -->
+
+                                    <!-- ASSIGN TASK -->
+
                                     <td>
 
                                         <form method="post"
@@ -290,9 +448,11 @@
 
                                             @Html.AntiForgeryToken()
 
+
                                             <input type="hidden"
                                                    name="taskId"
                                                    value="@task.TaskId" />
+
 
                                             <select name="memberId"
                                                     class="wf-select"
@@ -300,22 +460,30 @@
 
                                                 <option value="0"
                                                         selected="@(!task.MemberId.HasValue)">
+
                                                     Unassigned
+
                                                 </option>
+
 
                                                 @foreach (var member in Model.Members)
                                                 {
                                                     <option value="@member.MemberId"
                                                             selected="@(task.MemberId == member.MemberId)">
+
                                                         @member.FullName
+
                                                     </option>
                                                 }
 
                                             </select>
 
+
                                             <button type="submit"
                                                     class="wf-btn wf-btn-primary wf-btn-small">
+
                                                 Save
+
                                             </button>
 
                                         </form>
@@ -331,6 +499,7 @@
 
                 </div>
 
+
                 @if (Model.Tasks.Count == 0)
                 {
                     <div class="wf-empty">
@@ -344,7 +513,9 @@
 
                         <a class="wf-btn wf-btn-primary"
                            href="@Url.Action("Index", "Tasks")">
+
                             Open My Tasks
+
                         </a>
 
                     </div>
@@ -352,54 +523,85 @@
 
             </section>
 
-            <!-- REAL PROJECT PROGRESS -->
+
+            <!-- ==================================
+                 PROJECT PROGRESS
+                 ================================== -->
+
             <section class="wf-panel wf-section-gap">
 
                 <div class="wf-panel-heading">
+
                     <h2>Project Progress</h2>
 
                     <a href="@Url.Action("Index", "Projects")">
+
                         View Projects
+
                     </a>
+
                 </div>
+
 
                 <div class="wf-progress-list">
 
                     @foreach (var project in Model.Projects)
                     {
                         var projectTasks = Model.AllTasks
-                            .Where(t => t.ProjectId == project.ProjectId)
+
+                            .Where(t =>
+                                t.ProjectId == project.ProjectId)
+
                             .ToList();
 
-                        int taskCount = projectTasks.Count;
 
-                        int doneCount = projectTasks.Count(
-                            t => t.Status == "Completed"
-                        );
+                        int taskCount =
+                            projectTasks.Count;
+
+
+                        int doneCount =
+                            projectTasks.Count(t =>
+                                t.Status == "Completed");
+
 
                         int percent = taskCount == 0
+
                             ? 0
+
                             : (int)Math.Round(
-                                doneCount * 100.0 / taskCount
-                            );
+                                doneCount * 100.0 / taskCount);
+
 
                         <label>
+
                             @project.Name
+
                             <small>
+
                                 @doneCount / @taskCount tasks
+
                                 (@(percent)%)
+
                             </small>
+
                         </label>
 
+
                         <div class="wf-progress">
-                            <span style="width:@(percent)%"></span>
+
+                            <span style="width:@(percent)%">
+                            </span>
+
                         </div>
                     }
+
 
                     @if (Model.Projects.Count == 0)
                     {
                         <p class="wf-empty">
+
                             No projects available.
+
                         </p>
                     }
 
@@ -409,61 +611,95 @@
 
         </main>
 
-        <!-- RIGHT SIDEBAR -->
+
+        <!-- ==================================
+             RIGHT SIDEBAR
+             ================================== -->
+
         <aside class="wf-side">
 
+
             <!-- TEAM MEMBERS -->
+
             <section class="wf-panel">
 
                 <div class="wf-panel-heading">
 
-                    <h2>Team Members (@Model.Members.Count)</h2>
+                    <h2>
+                        Team Members (@Model.Members.Count)
+                    </h2>
+
 
                     <a href="#addTeamMember">
+
                         Add Member
+
                     </a>
 
                 </div>
+
 
                 <div class="wf-members">
 
                     @foreach (var member in Model.Members)
                     {
-                        int memberTaskCount = Model.AllTasks
-                            .Count(t => t.MemberId == member.MemberId);
+                        int memberTaskCount =
+                            Model.AllTasks.Count(
+                                t => t.MemberId == member.MemberId);
+
 
                         <div class="wf-member">
 
                             <span class="wf-avatar">
+
                                 @(member.FullName.Length > 0
-                                    ? member.FullName.Substring(0, 1).ToUpper()
+
+                                    ? member.FullName
+                                        .Substring(0, 1)
+                                        .ToUpper()
+
                                     : "?")
+
                             </span>
 
+
                             <div>
-                                <strong>@member.FullName</strong>
+
+                                <strong>
+                                    @member.FullName
+                                </strong>
+
 
                                 <small>
+
                                     @member.Role ·
+
                                     @memberTaskCount task(s)
+
                                 </small>
+
 
                                 @if (!string.IsNullOrWhiteSpace(member.Email))
                                 {
-                                    <small>@member.Email</small>
+                                    <small>
+
+                                        @member.Email
+
+                                    </small>
                                 }
 
                             </div>
 
-                            <i class="wf-online"></i>
-
                         </div>
                     }
+
 
                     @if (Model.Members.Count == 0)
                     {
                         <p class="wf-empty">
+
                             No team members yet.
+
                         </p>
                     }
 
@@ -471,104 +707,214 @@
 
             </section>
 
-            <!-- ADD MEMBER -->
+
+            <!-- ==================================
+                 NEW ADD TEAM MEMBER FORM
+                 ================================== -->
+
             <section class="wf-panel wf-section-gap"
                      id="addTeamMember">
 
                 <div class="wf-panel-heading">
+
                     <h2>Add Team Member</h2>
+
                 </div>
 
+
                 <form method="post"
+                      id="addMemberForm"
                       class="team-add-member-form"
                       action="@Url.Action("CreateMember", "Workspace")">
 
                     @Html.AntiForgeryToken()
 
-                    <div class="wf-field">
 
-                        <label for="teamFullName">
-                            Full Name
-                        </label>
+                    <p class="team-form-note">
 
-                        <input id="teamFullName"
-                               name="fullName"
-                               maxlength="100"
-                               minlength="2"
-                               required
-                               placeholder="Enter member name" />
+                        Find a registered Atlas user
+                        using their email address.
 
-                    </div>
+                    </p>
+
+
+                    <!-- REGISTERED EMAIL -->
 
                     <div class="wf-field">
 
                         <label for="teamEmail">
-                            Email (Optional)
+
+                            Registered Email *
+
                         </label>
 
-                        <input id="teamEmail"
-                               name="email"
-                               type="email"
-                               maxlength="256"
-                               placeholder="name@example.com" />
+
+                        <div class="team-email-search">
+
+                            <input id="teamEmail"
+                                   name="email"
+                                   type="email"
+                                   maxlength="256"
+                                   autocomplete="off"
+                                   placeholder="name@example.com"
+                                   required />
+
+
+                            <button type="button"
+                                    id="findMemberButton"
+                                    class="wf-btn wf-btn-primary"
+                                    data-url="@Url.Action("FindMember", "Workspace")">
+
+                                Find User
+
+                            </button>
+
+                        </div>
 
                     </div>
+
+
+                    <!-- SEARCH STATUS -->
+
+                    <div id="memberSearchMessage"
+                         class="member-search-message"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+
+                    <!-- USER FOUND -->
+
+                    <div id="foundMemberCard"
+                         class="found-member-card"
+                         hidden>
+
+
+                        <span class="found-member-avatar"
+                              id="foundMemberAvatar">
+
+                            U
+
+                        </span>
+
+
+                        <div class="found-member-info">
+
+                            <strong id="foundMemberName">
+                            </strong>
+
+                            <small id="foundMemberEmail">
+                            </small>
+
+                            <span class="found-member-status">
+
+                                Account found
+
+                            </span>
+
+                        </div>
+
+
+                        <span class="found-member-check"
+                              aria-hidden="true">
+
+                            &#10003;
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- TEAM ROLE -->
 
                     <div class="wf-field">
 
                         <label for="teamRole">
+
                             Team Role (Display Only)
+
                         </label>
+
 
                         <select id="teamRole"
                                 name="role">
 
                             <option value="Member">
+
                                 Member
+
                             </option>
 
                             <option value="Lead">
+
                                 Lead
+
                             </option>
 
                         </select>
 
                     </div>
 
+
+                    <!-- ADD MEMBER BUTTON -->
+
                     <button type="submit"
-                            class="wf-btn wf-btn-primary team-full-width">
+                            id="addMemberButton"
+                            class="wf-btn wf-btn-primary team-full-width"
+                            disabled>
+
                         Add Member
+
                     </button>
 
+
                     <p class="team-form-note">
-                        This creates a team record.
-                        It does not create a login account
-                        or send an email invitation.
+
+                        The user's registered name is
+                        retrieved automatically.
+
+                        The selected team role does not
+                        change their login permissions.
+
                     </p>
 
                 </form>
 
             </section>
 
-            <!-- NAVIGATION -->
+
+            <!-- ==================================
+                 QUICK ACTIONS
+                 ================================== -->
+
             <section class="wf-panel wf-section-gap">
 
                 <div class="wf-panel-heading">
+
                     <h2>Quick Actions</h2>
+
                 </div>
+
 
                 <div class="wf-quick-links">
 
                     <a href="@Url.Action("Index", "Tasks")">
+
                         Manage My Tasks
+
                     </a>
 
                     <a href="@Url.Action("Index", "Projects")">
+
                         Manage Projects
+
                     </a>
 
                     <a href="@Url.Action("Calendar", "Workspace")">
+
                         View Calendar
+
                     </a>
 
                 </div>
@@ -580,3 +926,289 @@
     </div>
 
 </div>
+
+
+@section Scripts {
+
+    <script>
+
+        const teamEmail =
+            document.getElementById("teamEmail");
+
+        const findButton =
+            document.getElementById("findMemberButton");
+
+        const addButton =
+            document.getElementById("addMemberButton");
+
+        const form =
+            document.getElementById("addMemberForm");
+
+        const foundCard =
+            document.getElementById("foundMemberCard");
+
+        const searchMessage =
+            document.getElementById("memberSearchMessage");
+
+
+        let verifiedEmail = "";
+
+        let searchVersion = 0;
+
+
+        // Clear the previous search result.
+
+        function resetMemberSearch() {
+
+            searchVersion++;
+
+            verifiedEmail = "";
+
+            foundCard.hidden = true;
+
+            addButton.disabled = true;
+
+            searchMessage.hidden = true;
+        }
+
+
+        // Show a readable search message.
+
+        function showSearchMessage(message, success) {
+
+            searchMessage.textContent = message;
+
+            searchMessage.hidden = false;
+
+            searchMessage.className =
+                "member-search-message " +
+
+                (success
+                    ? "member-search-success"
+                    : "member-search-error");
+        }
+
+
+        // Generate avatar initials.
+
+        function getInitials(name) {
+
+            const parts = name
+                .trim()
+                .split(/\s+/);
+
+            if (parts.length >= 2) {
+
+                return (
+                    parts[0][0] +
+                    parts[parts.length - 1][0]
+                ).toUpperCase();
+            }
+
+            return name
+                .substring(0, 2)
+                .toUpperCase();
+        }
+
+
+        // Search SQL Server through MVC.
+
+        async function findMember() {
+
+            resetMemberSearch();
+
+            if (!teamEmail.reportValidity()) {
+
+                return;
+            }
+
+
+            const email =
+                teamEmail.value.trim();
+
+            const currentSearch =
+                searchVersion;
+
+
+            findButton.disabled = true;
+
+            findButton.textContent = "Searching...";
+
+
+            try {
+
+                const token = form.querySelector(
+                    'input[name="__RequestVerificationToken"]'
+                ).value;
+
+
+                const formData = new FormData();
+
+                formData.append("email", email);
+
+                formData.append(
+                    "__RequestVerificationToken",
+                    token
+                );
+
+
+                const response = await fetch(
+                    findButton.dataset.url,
+                    {
+                        method: "POST",
+
+                        body: formData,
+
+                        credentials: "same-origin"
+                    }
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error("Search failed");
+                }
+
+
+                const result =
+                    await response.json();
+
+
+                // Ignore outdated search results.
+
+                if (currentSearch !== searchVersion) {
+
+                    return;
+                }
+
+
+                if (!result.success) {
+
+                    showSearchMessage(
+                        result.message,
+                        false
+                    );
+
+                    return;
+                }
+
+
+                document.getElementById(
+                    "foundMemberName"
+                ).textContent = result.fullName;
+
+
+                document.getElementById(
+                    "foundMemberEmail"
+                ).textContent = result.email;
+
+
+                document.getElementById(
+                    "foundMemberAvatar"
+                ).textContent = getInitials(
+                    result.fullName
+                );
+
+
+                verifiedEmail = result.email;
+
+                foundCard.hidden = false;
+
+                addButton.disabled = false;
+
+
+                showSearchMessage(
+                    "Registered user found.",
+                    true
+                );
+
+            }
+            catch (error) {
+
+                if (currentSearch === searchVersion) {
+
+                    showSearchMessage(
+                        "Could not complete the search. Please try again.",
+                        false
+                    );
+                }
+
+            }
+            finally {
+
+                findButton.disabled = false;
+
+                findButton.textContent = "Find User";
+
+            }
+        }
+
+
+        // Find User button.
+
+        findButton.addEventListener(
+            "click",
+            findMember
+        );
+
+
+        // Reset if the email changes.
+
+        teamEmail.addEventListener(
+            "input",
+            resetMemberSearch
+        );
+
+
+        // Enter key performs the search first.
+
+        teamEmail.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    if (!findButton.disabled) {
+
+                        findMember();
+                    }
+                }
+            }
+        );
+
+
+        // Prevent accidental or outdated submissions.
+
+        form.addEventListener(
+            "submit",
+            function (event) {
+
+                if (
+                    verifiedEmail === "" ||
+
+                    teamEmail.value.trim().toLowerCase()
+                    !== verifiedEmail.toLowerCase()
+                ) {
+
+                    event.preventDefault();
+
+                    showSearchMessage(
+                        "Please find the registered user first.",
+                        false
+                    );
+
+                    return;
+                }
+
+
+                addButton.disabled = true;
+
+                addButton.textContent = "Adding Member...";
+            }
+        );
+
+    </script>
+
+}

@@ -1,5 +1,13 @@
 ﻿
-/* App #1 - Atlas TaskFlow - Real Team Tasks */
+/* App #1 - Atlas TaskFlow
+   Sprint 7 - Team Member Search
+   Light and Dark Mode
+*/
+
+
+/* =========================================
+   1. TASK TABLE
+   ========================================= */
 
 .team-live-table {
     min-width: 950px;
@@ -12,7 +20,7 @@
 .team-task-title {
     display: block;
     max-width: 220px;
-    color: #1f3557;
+    color: var(--text-dark);
     font-weight: 700;
     white-space: normal;
     line-height: 1.5;
@@ -20,20 +28,25 @@
 }
 
     .team-task-title:hover {
-        color: #2563eb;
+        color: var(--primary);
     }
 
 .team-task-id {
     display: block;
-    color: #94a3b8;
-    font-size: 10px;
+    color: var(--text-muted);
+    font-size: 11px;
     margin-top: 4px;
 }
 
 .team-result-count {
     font-size: 12px;
-    color: #8492a8;
+    color: var(--text-muted);
 }
+
+
+/* =========================================
+   2. PRIORITIES AND STATUS
+   ========================================= */
 
 .team-pill {
     display: inline-flex;
@@ -46,35 +59,40 @@
 }
 
 .team-priority-high {
-    background: #fee2e2;
-    color: #dc2626;
+    background: var(--danger-bg);
+    color: var(--danger-text);
 }
 
 .team-priority-medium {
-    background: #fef3c7;
-    color: #b45309;
+    background: var(--warning-bg);
+    color: var(--warning-text);
 }
 
 .team-priority-low {
-    background: #dcfce7;
-    color: #15803d;
+    background: var(--success-bg);
+    color: var(--success-text);
 }
 
 .team-status-completed {
-    background: #dcfce7;
-    color: #15803d;
+    background: var(--success-bg);
+    color: var(--success-text);
 }
 
 .team-status-open {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--info-bg);
+    color: var(--info-text);
 }
 
 .team-assignee {
     font-size: 12px;
     font-weight: 600;
-    color: #475569;
+    color: var(--text-secondary);
 }
+
+
+/* =========================================
+   3. ASSIGNMENT FORM
+   ========================================= */
 
 .team-assign-form {
     display: flex;
@@ -89,10 +107,15 @@
         flex: 1;
     }
 
+
+/* =========================================
+   4. ADD MEMBER FORM
+   ========================================= */
+
 .team-add-member-form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     padding: 18px;
 }
 
@@ -101,16 +124,173 @@
         width: 100%;
     }
 
+    .team-add-member-form label {
+        color: var(--text-dark);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
 .team-full-width {
     width: 100%;
 }
 
 .team-form-note {
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.7;
-    color: #8492a8;
+    color: var(--text-muted);
 }
+
+
+/* =========================================
+   5. EMAIL SEARCH
+   ========================================= */
+
+.team-email-search {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+    .team-email-search input {
+        flex: 1;
+        min-width: 0;
+        min-height: 42px;
+        padding: 10px 12px;
+        background: var(--surface-secondary);
+        color: var(--text-dark);
+        border: 1px solid var(--input-border);
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    .team-email-search button {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 12px;
+    }
+
+    .team-email-search input:focus {
+        border-color: var(--focus-color);
+        outline: 2px solid var(--focus-color);
+        outline-offset: 2px;
+    }
+
+
+/* =========================================
+   6. FOUND MEMBER CARD
+   ========================================= */
+
+.found-member-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--success-text);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+}
+
+    .found-member-card[hidden] {
+        display: none;
+    }
+
+.found-member-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--info-bg);
+    color: var(--info-text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.found-member-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+    .found-member-info strong {
+        color: var(--text-dark);
+        font-size: 13px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .found-member-info small {
+        color: var(--text-muted);
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+.found-member-status {
+    color: var(--success-text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.found-member-check {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--success-bg);
+    color: var(--success-text);
+    font-weight: 800;
+}
+
+
+/* =========================================
+   7. SEARCH MESSAGES
+   ========================================= */
+
+.member-search-message {
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+    .member-search-message[hidden] {
+        display: none;
+    }
+
+.member-search-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-text);
+}
+
+.member-search-error {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-text);
+}
+
+
+/* =========================================
+   8. DISABLED BUTTONS
+   ========================================= */
+
+#addMemberButton:disabled,
+#findMemberButton:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   9. SUCCESS AND ERROR ALERTS
+   ========================================= */
 
 .team-alert {
     padding: 13px 16px;
@@ -121,18 +301,51 @@
 }
 
 .team-success {
-    border: 1px solid #bbf7d0;
-    color: #15803d;
-    background: #f0fdf4;
+    border: 1px solid var(--success-text);
+    color: var(--success-text);
+    background: var(--success-bg);
 }
 
 .team-error {
-    border: 1px solid #fecaca;
-    color: #dc2626;
-    background: #fef2f2;
+    border: 1px solid var(--danger-text);
+    color: var(--danger-text);
+    background: var(--danger-bg);
 }
 
+
+/* =========================================
+   10. TEAM MEMBER LIST
+   ========================================= */
+
+.wf-member {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+    .wf-member:last-child {
+        border-bottom: none;
+    }
+
+    .wf-member div {
+        min-width: 0;
+    }
+
+    .wf-member strong {
+        color: var(--text-dark);
+    }
+
+    .wf-member small {
+        color: var(--text-muted);
+        overflow-wrap: anywhere;
+    }
+
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+   ========================================= */
+
 @media (max-width: 768px) {
+
     .team-live-table {
         min-width: 850px;
     }
@@ -140,4 +353,15 @@
     .team-assign-form {
         min-width: 150px;
     }
+}
+
+@media (max-width: 420px) {
+
+    .team-email-search {
+        flex-direction: column;
+    }
+
+        .team-email-search button {
+            width: 100%;
+        }
 }

@@ -294,6 +294,31 @@
                     Continue to your Atlas TaskFlow workspace
                 </p>
 
+                @if (TempData["RegistrationSuccess"] is string message)
+                {
+                    <div role="status"
+                         style="color:#166534;
+                        background:#dcfce7;
+                        border:1px solid #86efac;
+                        padding:12px;
+                        border-radius:8px;
+                        margin-bottom:16px;
+                        font-size:13px;">
+
+                        @message
+
+                        <p>
+                            <a asp-area="Identity"
+                               asp-page="/Account/ResendEmailConfirmation">
+
+                                Resend confirmation email
+
+                            </a>
+                        </p>
+
+                    </div>
+                }
+
                 <!-- Display Login errors on this page -->
                 @if (ViewData["LoginError"] is string loginError)
                 {
@@ -424,9 +449,11 @@
                     Don't have an account?
 
                     <a class="text-button"
-                       asp-area="Identity"
-                       asp-page="/Account/Register">
+                       asp-controller="Home"
+                       asp-action="Register">
+
                         Sign Up
+
                     </a>
 
                 </p>

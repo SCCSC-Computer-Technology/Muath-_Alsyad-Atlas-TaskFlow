@@ -1,0 +1,331 @@
+﻿
+@* App #1 - Atlas TaskFlow *@
+@* Sprint 7 - Registration Page *@
+
+@model Atlas_TaskFlow_App.Models.RegisterViewModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Create Account";
+}
+
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Atlas TaskFlow</title>
+
+    <script src="~/js/theme.js"
+            asp-append-version="true"></script>
+
+    <link rel="stylesheet"
+          href="~/css/theme.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/register.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <main class="register-page">
+
+        <section class="register-card">
+
+            <!-- BRAND -->
+
+            <div class="register-brand">
+
+                <div class="register-logo">A</div>
+
+                <strong>ATLAS TASKFLOW</strong>
+
+            </div>
+
+
+            <h1>Create your account</h1>
+
+            <p class="register-description">
+                Choose how you want to use Atlas TaskFlow.
+            </p>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form method="post"
+                  asp-controller="Home"
+                  asp-action="Register">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="register-error"
+                     role="alert">
+                </div>
+
+
+                <!-- ACCOUNT TYPE -->
+
+                <fieldset class="account-fieldset">
+
+                    <legend>Account Type</legend>
+
+                    <div class="account-options">
+
+                        <label class="account-option">
+
+                            <input asp-for="AccountType"
+                                   type="radio"
+                                   value="Admin"
+                                   id="adminRole" />
+
+                            <span class="account-symbol">
+                                &#128737;
+                            </span>
+
+                            <strong>Administrator</strong>
+
+                            <small>
+                                Manage projects, teams and tasks.
+                            </small>
+
+                        </label>
+
+
+                        <label class="account-option">
+
+                            <input asp-for="AccountType"
+                                   type="radio"
+                                   value="Member"
+                                   id="memberRole" />
+
+                            <span class="account-symbol">
+                                &#128100;
+                            </span>
+
+                            <strong>Team Member</strong>
+
+                            <small>
+                                Work on your assigned tasks.
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                    <span asp-validation-for="AccountType"
+                          class="register-validation">
+                    </span>
+
+                </fieldset>
+
+
+                <!-- FULL NAME -->
+
+                <div class="register-field">
+
+                    <label asp-for="FullName"></label>
+
+                    <input asp-for="FullName"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           minlength="2"
+                           maxlength="100"
+                           required />
+
+                    <span asp-validation-for="FullName"
+                          class="register-validation">
+                    </span>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="register-field">
+
+                    <label asp-for="Email"></label>
+
+                    <input asp-for="Email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required />
+
+                    <span asp-validation-for="Email"
+                          class="register-validation">
+                    </span>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="register-field">
+
+                    <label asp-for="Password"></label>
+
+                    <input asp-for="Password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="6"
+                           required />
+
+                    <span asp-validation-for="Password"
+                          class="register-validation">
+                    </span>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="register-field">
+
+                    <label asp-for="ConfirmPassword"></label>
+
+                    <input asp-for="ConfirmPassword"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           required />
+
+                    <span asp-validation-for="ConfirmPassword"
+                          class="register-validation">
+                    </span>
+
+                </div>
+
+
+                <!-- ADMIN INVITATION CODE -->
+
+                <div class="register-field admin-code-panel"
+                     id="adminCodePanel">
+
+                    <label asp-for="AdminCode"></label>
+
+                    <input asp-for="AdminCode"
+                           placeholder="Enter invitation code"
+                           autocomplete="off" />
+
+                    <small>
+                        Administrator registration requires
+                        an authorized invitation code.
+                        Members can leave this field empty.
+                    </small>
+
+                    <span asp-validation-for="AdminCode"
+                          class="register-validation">
+                    </span>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button type="submit"
+                        class="register-submit"
+                        id="registerButton">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <!-- SIGN IN LINK -->
+
+            <p class="register-signin">
+
+                Already have an account?
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+
+                    Sign In
+
+                </a>
+
+            </p>
+
+
+            <p class="register-security">
+                Secure registration with ASP.NET Core Identity.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ACCOUNT TYPE INTERACTION -->
+
+    <script>
+
+        const adminRole =
+            document.getElementById("adminRole");
+
+        const memberRole =
+            document.getElementById("memberRole");
+
+        const adminPanel =
+            document.getElementById("adminCodePanel");
+
+        const adminCode =
+            document.getElementById("AdminCode");
+
+        const registerButton =
+            document.getElementById("registerButton");
+
+
+        function updateAccountType() {
+
+            const isAdmin = adminRole.checked;
+
+            adminPanel.hidden = !isAdmin;
+
+            adminCode.required = isAdmin;
+
+            adminCode.disabled = !isAdmin;
+
+            if (!isAdmin) {
+
+                adminCode.value = "";
+
+            }
+
+            registerButton.textContent = isAdmin
+
+                ? "Create Administrator Account"
+
+                : "Create Member Account";
+        }
+
+
+        adminRole.addEventListener(
+            "change",
+            updateAccountType
+        );
+
+        memberRole.addEventListener(
+            "change",
+            updateAccountType
+        );
+
+        updateAccountType();
+
+    </script>
+
+</body>
+
+</html>

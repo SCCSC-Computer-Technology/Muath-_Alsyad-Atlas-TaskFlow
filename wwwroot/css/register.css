@@ -1,0 +1,289 @@
+﻿
+/* App #1 - Atlas TaskFlow
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--page-bg, #f1f5f9);
+    color: var(--text-dark, #0f172a);
+}
+
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 510px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+
+/* BRAND */
+
+.register-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.register-logo {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient( 135deg, #2563eb, #7c3aed );
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.register-card h1 {
+    margin: 0 0 8px;
+    text-align: center;
+    font-size: 27px;
+    color: var(--text-dark);
+}
+
+.register-description {
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+
+/* ACCOUNT TYPE */
+
+.account-fieldset {
+    margin: 0 0 22px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+    .account-fieldset legend {
+        margin-bottom: 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+.account-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.account-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 17px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-secondary);
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+    .account-option:hover {
+        border-color: var(--primary);
+    }
+
+    .account-option:has(input:checked) {
+        border-color: var(--primary);
+        background: var(--primary-light);
+    }
+
+    .account-option input {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        accent-color: var(--button-bg);
+    }
+
+.account-symbol {
+    font-size: 25px;
+}
+
+.account-option strong {
+    color: var(--text-dark);
+    font-size: 13px;
+}
+
+.account-option small {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.account-option:focus-within {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+
+/* REGISTRATION FIELDS */
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+    .register-field label {
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .register-field input {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 13px;
+        border: 1px solid var(--input-border);
+        border-radius: 8px;
+        background: var(--surface-secondary);
+        color: var(--text-dark);
+        font: inherit;
+        font-size: 13px;
+    }
+
+        .register-field input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .register-field input:focus {
+            outline: 2px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+    .register-field small {
+        color: var(--text-muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+
+/* ADMIN INVITATION CODE */
+
+.admin-code-panel {
+    padding: 14px;
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-text);
+    border-radius: 10px;
+}
+
+    .admin-code-panel[hidden] {
+        display: none;
+    }
+
+
+/* VALIDATION */
+
+.register-validation {
+    color: var(--danger-text);
+    font-size: 12px;
+}
+
+.register-error.validation-summary-errors {
+    margin-bottom: 17px;
+    padding: 12px;
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+
+/* REGISTER BUTTON */
+
+.register-submit {
+    width: 100%;
+    min-height: 46px;
+    border: none;
+    border-radius: 9px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+    .register-submit:hover {
+        background: var(--button-hover);
+    }
+
+    .register-submit:focus-visible {
+        outline: 3px solid var(--focus-color);
+        outline-offset: 3px;
+    }
+
+
+/* FOOTER */
+
+.register-signin {
+    margin-top: 24px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+    .register-signin a {
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .register-signin a:hover {
+            text-decoration: underline;
+        }
+
+.register-security {
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 440px) {
+
+    .register-card {
+        padding: 20px;
+    }
+
+    .account-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .account-option {
+        transition: none;
+    }
+}

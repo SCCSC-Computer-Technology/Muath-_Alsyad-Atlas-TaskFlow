@@ -996,3 +996,107 @@ a.nav-item:hover {
         transition: none;
     }
 }
+
+/* =========================================
+   SPRINT 7 - TOPBAR IMPROVEMENTS
+   ========================================= */
+
+
+/* NOTIFICATION BUTTON */
+
+.topbar-notification-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+    .topbar-notification-link:hover {
+        background: var(--primary-light);
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    .topbar-notification-link:active {
+        transform: scale(.96);
+    }
+
+    .topbar-notification-link .icon {
+        width: 20px;
+        height: 20px;
+    }
+
+
+/* USER PROFILE */
+
+.profile-info strong {
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: 700;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-info span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.profile-avatar {
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* LOGOUT BUTTON */
+
+.topbar-logout-btn {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+    .topbar-logout-btn:hover {
+        background: var(--danger-bg);
+        color: var(--danger-text);
+        border-color: var(--danger-text);
+    }
+
+
+    /* KEYBOARD ACCESSIBILITY */
+
+    .topbar-notification-link:focus-visible,
+    .topbar-logout-btn:focus-visible {
+        outline: 3px solid var(--focus-color);
+        outline-offset: 3px;
+    }
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .topbar-notification-link,
+    .topbar-logout-btn {
+        transition: none;
+    }
+}

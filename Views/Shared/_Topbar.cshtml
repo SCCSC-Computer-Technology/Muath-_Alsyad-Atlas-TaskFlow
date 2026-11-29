@@ -1,20 +1,72 @@
-﻿
-@* App #1 - Atlas TaskFlow - Topbar *@
-@* Current user and Identity Logout *@
+﻿@* App #1 - Atlas TaskFlow *@
+@* Sprint 7 - Personalized Topbar and Notifications *@
+
+@using System.Linq
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@using Atlas_TaskFlow_App.Data
+
+@inject UserSettingsDataContext SettingsDb
 
 @{
-    // Get the name of the signed-in user.
-    string userName = User.Identity?.Name ?? "Atlas User";
+    // 1. Retrieve the signed-in user's ID.
 
-    // Use the first two letters for the avatar.
-    string avatar = userName.Length >= 2
-        ? userName.Substring(0, 2).ToUpperInvariant()
-        : "AT";
+    string? userId =
+        User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+
+    // 2. Retrieve the user's full name.
+
+    string? fullName = null;
+
+    if (!string.IsNullOrWhiteSpace(userId))
+    {
+        fullName = await SettingsDb.UserSettings
+            .AsNoTracking()
+            .Where(s => s.UserId == userId)
+            .Select(s => s.FullName)
+            .FirstOrDefaultAsync();
+    }
+
+
+    // 3. Set the display name.
+
+    string userName =
+        string.IsNullOrWhiteSpace(fullName)
+            ? "Atlas User"
+            : fullName.Trim();
+
+
+    // 4. Generate avatar initials.
+
+    string[] nameParts = userName.Split(
+        ' ',
+        StringSplitOptions.RemoveEmptyEntries
+    );
+
+    string avatar;
+
+    if (nameParts.Length >= 2)
+    {
+        avatar =
+            nameParts[0].Substring(0, 1) +
+            nameParts[nameParts.Length - 1].Substring(0, 1);
+    }
+    else
+    {
+        avatar = userName.Length >= 2
+            ? userName.Substring(0, 2)
+            : userName;
+    }
+
+    avatar = avatar.ToUpperInvariant();
 }
+
 
 <header class="app-topbar">
 
-    <!-- Search -->
+    <!-- SEARCH -->
+
     <div class="topbar-search">
 
         <svg class="icon" aria-hidden="true">
@@ -28,23 +80,28 @@
 
     </div>
 
-    <!-- Right Actions -->
+
+    <!-- RIGHT ACTIONS -->
+
     <div class="topbar-actions">
 
-        <!-- Notifications -->
-        <span class="notification-icon"
-              title="Notifications"
-              aria-label="Notifications">
+
+        <!-- NOTIFICATIONS -->
+
+        <a class="notification-icon topbar-notification-link"
+           href="@Url.Action("Index", "Notifications")"
+           title="Open Notifications"
+           aria-label="Open Notifications">
 
             <svg class="icon" aria-hidden="true">
                 <use href="#i-bell"></use>
             </svg>
 
-            <span class="notification-dot"></span>
+        </a>
 
-        </span>
 
-        <!-- Logged-in user -->
+        <!-- LOGGED-IN USER -->
+
         <div class="user-profile">
 
             <div class="profile-avatar">
@@ -52,13 +109,18 @@
             </div>
 
             <div class="profile-info">
+
                 <strong>@userName</strong>
+
                 <span>Signed in</span>
+
             </div>
 
         </div>
 
-        <!-- Logout using ASP.NET Core Identity -->
+
+        <!-- LOGOUT -->
+
         <form method="post"
               asp-area="Identity"
               asp-page="/Account/Logout"
@@ -67,15 +129,11 @@
             @Html.AntiForgeryToken()
 
             <button type="submit"
-                    title="Sign out of Atlas TaskFlow"
-                    style="padding:8px 12px;
-                           border:1px solid #d6dfed;
-                           border-radius:8px;
-                           background:white;
-                           color:#334155;
-                           font-weight:600;
-                           cursor:pointer;">
+                    class="topbar-logout-btn"
+                    title="Sign out of Atlas TaskFlow">
+
                 Log Out
+
             </button>
 
         </form>

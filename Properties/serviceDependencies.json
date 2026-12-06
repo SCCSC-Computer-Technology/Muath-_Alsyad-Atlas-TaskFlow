@@ -9,6 +9,11 @@
       "type": "mssql",
       "connectionId": "ConnectionStrings:TaskFlowConnection1",
       "dynamicId": null
+    },
+    "mssql3": {
+      "type": "mssql",
+      "connectionId": "ConnectionStrings:TaskFlowConnection2",
+      "dynamicId": null
     }
   }
 }

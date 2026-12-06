@@ -1,10 +1,10 @@
 ﻿
 // App #1 - Atlas TaskFlow
 // Dashboard Controller - Shared Admin / Member Access
-// Sprint 7 - Personalized Welcome Name
 
 using System;
 using System.Linq;
+using System.Security.Claims;
 using Atlas_TaskFlow_App.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -36,53 +36,45 @@ namespace Atlas_TaskFlow_App.Controllers
         public IActionResult Index()
         {
             // 1. Get the current user's ID.
+            string? userId = User.FindFirstValue(
+                ClaimTypes.NameIdentifier);
 
-            string userId = TaskAccess.CurrentUserId(User);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Challenge();
+            }
 
-
-            // 2. Retrieve the user's full name.
-
+            // 2. Get the user's full name from SQL Server.
             string? fullName = _settingsDb.UserSettings
                 .AsNoTracking()
                 .Where(s => s.UserId == userId)
                 .Select(s => s.FullName)
                 .FirstOrDefault();
 
-
-            // 3. Send the name to the Dashboard View.
-
-            ViewBag.DisplayName =
+            // 3. Send the full name to the Dashboard.
+            ViewBag.FullName =
                 string.IsNullOrWhiteSpace(fullName)
                     ? "Atlas User"
                     : fullName.Trim();
 
-
-            // 4. Retrieve visible tasks.
-
+            // 4. Get tasks based on user permissions.
             var tasks = TaskAccess.GetVisibleTasks(
                 _db,
                 _teamDb,
                 _identityDb,
                 User);
 
-
-            // 5. Retrieve visible projects.
-
+            // 5. Get visible projects.
             var projects = TaskAccess.GetVisibleProjects(
                 _db,
                 User,
                 tasks);
 
-
-            // 6. Calculate dashboard statistics.
-
+            // 6. Dashboard statistics.
             ViewBag.ActiveProjects = projects.Count(
                 p => p.Status == "Active");
 
             ViewBag.ProjectList = projects;
-
-
-            // 7. Return the Dashboard View.
 
             return View(tasks);
         }

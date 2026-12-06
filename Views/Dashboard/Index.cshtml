@@ -10,7 +10,7 @@
     ViewData["Title"] = "Dashboard";
 
     bool isAdmin = User.IsInRole("Admin");
-    string userName = User.Identity?.Name ?? "User";
+    string userName = ViewBag.FullName as string ?? "Atlas User";
 
     DateTime today = DateTime.Today;
     int daysSinceMonday = ((int)today.DayOfWeek + 6) % 7;
@@ -558,3 +558,4 @@
     </p>
 
 </div>
+
